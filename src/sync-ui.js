@@ -50,7 +50,8 @@ export function describeStatus(status) {
     case "syncing": {
       const p = status.progress;
       const of = p && p.total ? ` (${Math.min(p.done + 1, p.total)} of ${p.total})` : "";
-      return { label: "Saving to GitHub…", detail: p && p.phase === "pull" ? `Checking GitHub for changes${of}.` : `Uploading changes${of}.`, kind: "busy" };
+      if (p && p.phase === "pull") return { label: "Getting changes from GitHub…", detail: `Checking GitHub for changes${of}.`, kind: "busy" };
+      return { label: "Saving to GitHub…", detail: `Uploading changes${of}.`, kind: "busy" };
     }
     case "pending":
       return { label: `${status.pending} ${status.pending === 1 ? "change" : "changes"} waiting`, detail: "Saved on this device; will upload to GitHub shortly.", kind: "busy" };
@@ -182,7 +183,7 @@ export function openSyncDialog(ctl) {
       for (const i of [owner, repo, token]) i.disabled = busy;
       const d = describeStatus(on ? ctl.status() : { state: "off" });
       statusLine.dataset.kind = messageKind || d.kind;
-      statusLine.textContent = message || `${d.label}. ${d.detail}`;
+      statusLine.textContent = message || `${/[.…!?]$/.test(d.label) ? d.label : `${d.label}.`} ${d.detail}`;
     };
     const unsubscribe = ctl.onChange(() => {
       if (!messageKind || messageKind === "busy") {

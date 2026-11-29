@@ -14,6 +14,14 @@ window.__screenwriterBooted = true;
 
 const bannerEl = document.getElementById("banner");
 
+// Banners are fixed to the top of the window. Publishing their height lets the page, the editor
+// toolbar, and the scene navigator sit below them, so a banner never hides a control.
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--banner-h", `${bannerEl.offsetHeight}px`);
+  }).observe(bannerEl);
+}
+
 function banner(message, level = "error") {
   const item = document.createElement("div");
   item.className = `banner-item ${level}`;

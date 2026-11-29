@@ -19,7 +19,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 15px/1.4 var(--ui); color: #1d2025; background: #f6f7f9; }
+/* --banner-h is the height of the open banners (set in main.js), so they push the page down instead of covering it. */
+body { margin: 0; padding-top: var(--banner-h, 0px); font: 15px/1.4 var(--ui); color: #1d2025; background: #f6f7f9; }
 body[data-view="editor"] { background: #d6d8dc; }
 [hidden] { display: none !important; }
 
@@ -125,7 +126,7 @@ details.menu summary::-webkit-details-marker { display: none; }
 /* ---------- editor chrome ---------- */
 
 .ed-toolbar {
-  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  position: sticky; top: var(--banner-h, 0px); z-index: 30; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   min-height: var(--toolbar-h); padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--line);
 }
 .ed-title { font-weight: 600; max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -181,7 +182,7 @@ details.menu summary::-webkit-details-marker { display: none; }
   .script p[data-type="parenthetical"] { margin-left: 1.6in; width: 2in; }
   .script p[data-type="caption"] { margin-left: 1in; width: 3.5in; }
 
-  .ed-nav { position: fixed; top: var(--toolbar-h); bottom: 33px; left: 0; width: 260px; }
+  .ed-nav { position: fixed; top: calc(var(--toolbar-h) + var(--banner-h, 0px)); bottom: 33px; left: 0; width: 260px; }
   #view-editor.nav-open .ed-scroll { margin-left: 260px; }
   .ed-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; }
 }

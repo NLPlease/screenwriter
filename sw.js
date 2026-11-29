@@ -3,7 +3,7 @@
 // data/library.json is deliberately not precached and is always fetched from the network.
 // Requests to api.github.com (sync) are never cached or intercepted: they go straight to the network.
 
-const VERSION = "screenwriter-v2";
+const VERSION = "screenwriter-v3";
 
 const SHELL = [
   "./",
