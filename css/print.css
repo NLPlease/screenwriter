@@ -1,0 +1,65 @@
+/* Print styles ("Export PDF" is the browser's print dialog). Exact inch metrics, black on
+   white, no UI. This sheet is self-contained because screen.css is loaded for screens only. */
+
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; }
+
+@page {
+  size: letter;
+  margin: 1in 1in 1in 1.5in;
+  @top-right {
+    content: counter(page) ".";
+    font-family: "Courier Prime", "Courier New", Courier, monospace;
+    font-size: 12pt;
+    vertical-align: bottom;
+    padding-bottom: 0.5in;
+  }
+}
+@page :first {
+  @top-right { content: none; }
+}
+
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+#banner, #view-library, .ed-toolbar, .ed-nav, .ed-footer, .typebar, dialog { display: none !important; }
+.page { width: auto; margin: 0; padding: 0; box-shadow: none; background: none; min-height: 0; }
+.ed-scroll { padding: 0; margin: 0 !important; }
+
+/* Title page: printed as page one when any field is filled. */
+.title-page { display: none; }
+.title-page.has-content {
+  display: flex; flex-direction: column; justify-content: space-between; height: 9in;
+  break-after: page; font: 12pt/1 "Courier Prime", "Courier New", Courier, monospace;
+}
+.tp-main { margin-top: 3in; text-align: center; }
+.tp-title { text-transform: uppercase; }
+.tp-by { margin-top: 1em; }
+.tp-author { margin-top: 1em; }
+.tp-by:empty, .tp-author:empty { display: none; }
+.tp-foot { display: flex; justify-content: space-between; align-items: flex-end; white-space: pre-line; }
+.tp-draft { text-align: right; }
+
+.script { font: 12pt/1 "Courier Prime", "Courier New", Courier, monospace; width: 6in; color: #000; orphans: 2; widows: 2; }
+.script p { margin: 1em 0 0; padding: 0; white-space: pre-wrap; overflow-wrap: break-word; orphans: 2; widows: 2; }
+.script p:first-child { margin-top: 0; }
+.script strong { font-weight: 700; }
+.script p[data-type="scene"] { text-transform: uppercase; font-weight: 400; }
+.script p[data-type="character"],
+.script p[data-type="transition"],
+.script p[data-type="shot"] { text-transform: uppercase; }
+.script p[data-type="character"] { margin-left: 2.2in; }
+.script p[data-type="dialogue"] { margin-top: 0; margin-left: 1in; width: 3.5in; }
+.script p[data-type="parenthetical"] { margin-top: 0; margin-left: 1.6in; width: 2in; }
+.script p[data-type="transition"] { text-align: right; }
+.script p[data-type="act"] { text-transform: uppercase; text-decoration: underline; text-align: center; margin-top: 2em; }
+.script p[data-type="caption"] { margin-left: 1in; width: 3.5in; }
+.script p.po::before { content: "("; }
+.script p.pc::after { content: ")"; }
+
+.script p[data-type="scene"],
+.script p[data-type="character"],
+.script p[data-type="parenthetical"] { break-after: avoid; page-break-after: avoid; }
+/* Set by the editor before printing on dialogue blocks of four lines or fewer. */
+.script p[data-type="dialogue"].keep { break-inside: avoid; page-break-inside: avoid; }

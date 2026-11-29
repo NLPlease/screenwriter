@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screenwriter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b3a55">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Screenwriter">
+<link rel="stylesheet" href="css/screen.css" media="screen">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script>
+  // Fail loud if the app's modules never start (for example, a missing or broken file).
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      if (window.__screenwriterBooted) return;
+      var b = document.getElementById("banner");
+      var d = document.createElement("div");
+      d.className = "banner-item error";
+      d.setAttribute("role", "alert");
+      d.style.cssText = "background:#b3261e;color:#fff;padding:10px 14px;font:14px system-ui,sans-serif";
+      d.textContent = "Screenwriter failed to start: one of its script files did not load. Check the browser console for the file name.";
+      b.appendChild(d);
+    }, 2500);
+  });
+</script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<div id="banner" aria-live="assertive"></div>
+<main>
+  <section id="view-library" class="view" hidden></section>
+  <section id="view-editor" class="view" hidden></section>
+</main>
+<noscript><p>Screenwriter needs JavaScript turned on.</p></noscript>
+</body>
+</html>
